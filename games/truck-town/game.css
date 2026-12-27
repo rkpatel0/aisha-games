@@ -1,0 +1,505 @@
+/* ------------------------------------------------------------------
+   Truck Town 🚚 — one sunny little town shared by the Garage, Truck
+   Match and Letter Roads. Flat chunky shapes, thick outlines, no sharp
+   corners. Animations use transforms only.
+------------------------------------------------------------------ */
+
+:root {
+  --tt-ink: #2d2a3e;
+  --tt-sky: #7fcbff;
+  --tt-sky-2: #cdeeff;
+  --tt-sun: #ffd23f;
+  --tt-grass: #7ccf5a;
+  --tt-grass-2: #63b947;
+  --tt-road: #6f7486;
+  --tt-wall: #ff8a5c;
+  --tt-door: #ffd65a;
+  --tt-door-2: #f2b830;
+  --tt-dark: #3b3d4d;
+  --tt-bar: calc(80px + env(safe-area-inset-top, 0px));
+}
+
+/* ---------- the page never scrolls, zooms or selects ---------- */
+
+html, body { overflow: hidden; overscroll-behavior: none; }
+
+body.tt-body {
+  position: fixed;
+  inset: 0;
+  background: var(--tt-sky);
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tt-app {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  background: linear-gradient(180deg, var(--tt-sky) 0%, var(--tt-sky-2) 70%);
+  touch-action: none;
+}
+
+.tt-stage {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--ag-font);
+  color: var(--tt-ink);
+}
+
+.tt-screen { position: absolute; inset: 0; }
+
+.tt-stage button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.tt-stage button:focus-visible { outline: 5px solid #fff; outline-offset: 3px; }
+
+.tt-truck-svg, .tt-animal-svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* ---------- sky ---------- */
+
+.tt-sky { position: absolute; inset: 0; pointer-events: none; }
+
+.tt-cloud {
+  position: absolute;
+  top: 26px;
+  left: 0;
+  width: 84px;
+  height: 28px;
+  border-radius: 99px;
+  background: #fff;
+  box-shadow: 22px -12px 0 2px #fff, 46px -4px 0 -2px #fff;
+  opacity: 0.9;
+  animation: tt-drift 70s linear infinite;
+}
+.tt-cloud.is-two { top: 104px; width: 62px; height: 22px; animation-duration: 95s; animation-delay: -40s; }
+
+@keyframes tt-drift {
+  from { transform: translateX(-140px); }
+  to { transform: translateX(var(--tt-w, 100vw)); }
+}
+
+/* ---------- the bar: home on the left, the sun on the right ---------- */
+
+.tt-bar {
+  position: absolute;
+  top: env(safe-area-inset-top, 0px);
+  left: 0;
+  right: 0;
+  height: 80px;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: row-reverse;
+  pointer-events: none;
+  z-index: 30;
+}
+
+.tt-btn {
+  width: 80px;
+  height: 80px;
+  padding: 9px;
+  border: 0;
+  background: none;
+  pointer-events: auto;
+}
+.tt-btn svg { display: block; width: 100%; height: 100%; transition: transform 0.12s; }
+.tt-btn:active svg { transform: scale(0.82, 0.74); }
+.tt-sun svg { animation: tt-sway 5s ease-in-out infinite; }
+.tt-sun.is-asleep svg { animation-duration: 9s; }
+
+@keyframes tt-sway { 50% { transform: rotate(10deg); } }
+
+/* ---------- the Garage (home) ---------- */
+
+.tt-grass {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  bottom: 0;
+  height: 17%;
+  background: var(--tt-grass);
+  border-top: 5px solid var(--tt-ink);
+  border-radius: 50% 50% 0 0 / 26px 26px 0 0;
+}
+
+.tt-depot {
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  bottom: 11%;
+  height: min(calc(89% - var(--tt-bar) - 12px), calc(var(--tt-w, 100vw) * 1.08));
+  display: flex;
+  flex-direction: column;
+  padding: 14px 3% 0;
+  background: var(--tt-wall);
+  border: 5px solid var(--tt-ink);
+  border-radius: 40px 40px 16px 16px;
+}
+
+.tt-sign {
+  align-self: center;
+  margin-bottom: 14px;
+  padding: 6px 24px 8px;
+  background: var(--tt-sun);
+  border: 5px solid var(--tt-ink);
+  border-radius: 99px;
+  font-size: clamp(26px, 8vw, 40px);
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.tt-doors { flex: 1; display: flex; gap: 4%; min-height: 0; }
+
+.tt-bigdoor {
+  position: relative;
+  flex: 1;
+  padding: 0;
+  overflow: hidden;
+  background: var(--tt-dark);
+  border: 5px solid var(--tt-ink);
+  border-bottom: 0;
+  border-radius: 26px 26px 0 0;
+  transition: transform 0.12s;
+}
+.tt-bigdoor:active { transform: scale(0.96, 0.97); }
+
+.tt-bigdoor-pic {
+  position: absolute;
+  inset: 40% 0 0 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 6%;
+}
+.tt-pic-roads { background: var(--tt-grass); padding-bottom: 0; align-items: center; }
+.tt-pic-road { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.tt-peek { position: relative; width: 58%; flex: none; animation: tt-bob 1.5s ease-in-out infinite; }
+.tt-peek + .tt-peek { margin-left: -20%; animation-delay: -0.7s; }
+.tt-pic-roads .tt-peek { width: 62%; }
+
+.tt-rolldoor,
+.tt-garage-door {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(180deg, var(--tt-door) 0 17px, var(--tt-door-2) 17px 21px);
+  border-bottom: 5px solid var(--tt-ink);
+  transition: transform 0.6s cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+.tt-rolldoor { transform: translateY(-60%); }
+.tt-bigdoor.is-open .tt-rolldoor { transform: translateY(-97%); }
+
+/* a little handle at the bottom of every door */
+.tt-rolldoor::after,
+.tt-garage-door::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  width: 34%;
+  max-width: 44px;
+  height: 8px;
+  transform: translateX(-50%);
+  border-radius: 99px;
+  background: var(--tt-ink);
+  opacity: 0.55;
+}
+
+@keyframes tt-bob { 50% { transform: translateY(-4px); } }
+
+/* ---------- Truck Match ---------- */
+
+.tt-stars {
+  position: absolute;
+  top: var(--tt-bar);
+  left: 0;
+  right: 0;
+  height: 72px;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.tt-slot { width: 54px; display: flex; flex-direction: column; align-items: center; }
+.tt-star { width: 32px; height: 32px; }
+.tt-star svg { display: block; width: 100%; height: 100%; }
+.tt-star path { fill: #ffffff; fill-opacity: 0.75; transition: fill 0.3s; }
+.tt-slot.is-on .tt-star path { fill: var(--tt-sun); fill-opacity: 1; }
+.tt-slot.is-on .tt-star { animation: tt-pop 0.55s; }
+.tt-slot-truck { width: 52px; height: 37px; }
+
+@keyframes tt-pop {
+  0% { transform: scale(0.3) rotate(-40deg); }
+  60% { transform: scale(1.5) rotate(10deg); }
+  100% { transform: scale(1); }
+}
+
+.tt-lot {
+  position: absolute;
+  top: calc(var(--tt-bar) + 76px);
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: grid;
+  place-content: center;
+  gap: 12px;
+  padding: 14px;
+  background: #dfe3ee;
+  border-top: 5px solid var(--tt-ink);
+  border-radius: 34px 34px 0 0;
+}
+
+.tt-garage {
+  position: relative;
+  padding: 0;
+  background: var(--tt-wall);
+  border: 5px solid var(--tt-ink);
+  border-radius: 22px 22px 12px 12px;
+  transition: transform 0.12s;
+}
+.tt-garage:active { transform: scale(0.94, 0.9); }
+
+.tt-garage-in {
+  position: absolute;
+  inset: 13% 8% 0 8%;
+  overflow: hidden;
+  background: var(--tt-dark);
+  border: 4px solid var(--tt-ink);
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+}
+
+.tt-garage-truck { position: absolute; left: 7%; right: 7%; bottom: 3%; }
+.tt-garage.is-open .tt-garage-truck { animation: tt-bob 1.5s ease-in-out infinite; }
+.tt-garage.is-empty .tt-garage-truck { visibility: hidden; }
+
+.tt-garage-door { transition-duration: 0.45s; }
+.tt-garage.is-open .tt-garage-door { transform: translateY(-91%); }
+
+.tt-garage-truck.is-honking,
+.tt-truck-bob.is-honking { animation: tt-honk 0.25s 2 !important; }
+
+@keyframes tt-honk { 50% { transform: scale(1.16, 0.84); } }
+
+.tt-fly {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 15;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.tt-parade {
+  position: absolute;
+  left: 0;
+  bottom: 12px;
+  z-index: 16;
+  display: flex;
+  gap: 12px;
+  pointer-events: none;
+  animation: tt-parade 5.5s linear infinite;
+}
+.tt-parade-truck { width: 96px; flex: none; animation: tt-bounce 0.34s ease-in-out infinite alternate; }
+
+@keyframes tt-parade {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(var(--tt-w, 100vw)); }
+}
+@keyframes tt-bounce { to { transform: translateY(-14px); } }
+
+.tt-next {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 168px;
+  height: 168px;
+  margin: -84px 0 0 -84px;
+  padding: 14px;
+  z-index: 17;
+  background: var(--tt-sun);
+  border: 6px solid var(--tt-ink);
+  border-radius: 46px;
+  animation: tt-pop 0.5s, tt-pulse 1.1s 0.5s ease-in-out infinite;
+}
+.tt-next svg { display: block; width: 100%; height: 100%; }
+.tt-next:active { animation: none; transform: scale(0.9, 0.84); }
+
+@keyframes tt-pulse { 50% { transform: scale(1.08); } }
+
+/* ---------- Letter Roads ---------- */
+
+.tt-roads-ground {
+  position: absolute;
+  top: calc(var(--tt-bar) - 6px);
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background:
+    radial-gradient(circle at 12% 22%, var(--tt-grass-2) 0 7px, transparent 8px),
+    radial-gradient(circle at 88% 12%, var(--tt-grass-2) 0 9px, transparent 10px),
+    radial-gradient(circle at 76% 64%, var(--tt-grass-2) 0 6px, transparent 7px),
+    radial-gradient(circle at 8% 78%, var(--tt-grass-2) 0 8px, transparent 9px),
+    var(--tt-grass);
+  border-top: 5px solid var(--tt-ink);
+  border-radius: 34px 34px 0 0;
+}
+
+.tt-roads-area {
+  position: absolute;
+  top: calc(var(--tt-bar) + 4px);
+  bottom: 164px;
+  left: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+}
+
+.tt-road-wrap { position: relative; }
+.tt-road-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+.tt-road-edge, .tt-road-top, .tt-road-dash, .tt-road-fill { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.tt-road-edge { stroke: var(--tt-ink); }
+.tt-road-top { stroke: var(--tt-road); }
+.tt-road-dash { stroke: #ffe27a; stroke-width: 1.7; stroke-dasharray: 4.5 4.5; stroke-linecap: butt; }
+.tt-road-fill { stroke-width: 4.2; }
+
+.tt-yard { position: absolute; right: 10px; bottom: 58px; width: 104px; height: 104px; }
+.tt-house svg { display: block; width: 100%; height: 100%; }
+
+.tt-animal {
+  position: absolute;
+  left: 4%;
+  bottom: 0;
+  width: 92%;
+  z-index: 12;
+  transform: translateY(10%) scale(0);
+  transform-origin: 50% 100%;
+  transition: transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.tt-animal.is-out { transform: translateY(-18%) scale(1.25); }
+
+.tt-animal.is-acting .tt-animal-svg { animation: tt-wiggle 0.24s ease-in-out 10 alternate; }
+.tt-animal.is-acting[data-act="snap"] .tt-animal-svg { animation: tt-snap 0.36s ease-in-out 6; }
+.tt-animal.is-acting[data-act="hop"] .tt-animal-svg { animation: tt-hop-up 0.3s ease-out 8 alternate; }
+.tt-animal.is-acting[data-act="flap"] .tt-animal-svg { animation: tt-hop-up 0.5s ease-in-out 5 alternate; }
+.tt-animal.is-acting[data-act="tongue"] .tt-animal-svg { animation: none; }
+
+.tt-wing, .tt-tongue { transform-box: fill-box; }
+.tt-wing-l { transform-origin: 100% 10%; }
+.tt-wing-r { transform-origin: 0% 10%; }
+.tt-tongue { transform-origin: 50% 0%; }
+.tt-animal.is-acting[data-act="flap"] .tt-wing-l { animation: tt-flap-l 0.2s ease-in-out 12 alternate; }
+.tt-animal.is-acting[data-act="flap"] .tt-wing-r { animation: tt-flap-r 0.2s ease-in-out 12 alternate; }
+.tt-animal.is-acting[data-act="tongue"] .tt-tongue { animation: tt-blep 0.4s ease-in-out 6 alternate; }
+
+@keyframes tt-wiggle { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+@keyframes tt-snap { 50% { transform: scale(1.14, 0.76); } }
+@keyframes tt-hop-up { to { transform: translateY(-30px); } }
+@keyframes tt-flap-l { to { transform: rotate(48deg); } }
+@keyframes tt-flap-r { to { transform: rotate(-48deg); } }
+@keyframes tt-blep { to { transform: scaleY(2.8); } }
+
+/* the truck: an outer box that glides, a turner that flips and tilts,
+   and an inner box that bobs, hops and honks */
+.tt-truck {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 10;
+  pointer-events: none;
+  will-change: transform;
+  transition: transform 0.09s linear;
+}
+.tt-truck-turn { display: block; transform: scaleX(var(--tt-dir, 1)) rotate(var(--tt-tilt, 0deg)); transition: transform 0.15s; }
+.tt-truck-bob { display: block; animation: tt-bob 1.5s ease-in-out infinite; }
+.tt-truck-bob.is-hopping { animation: tt-hop 0.52s ease-out !important; }
+.tt-truck-bob.is-looking { animation: tt-look 0.9s !important; }
+.tt-truck-bob.is-looking .tt-eyes { transform-box: fill-box; transform-origin: 50% 50%; animation: tt-blink 0.3s 3; }
+
+.tt-truck.is-ghost { opacity: 0.45; z-index: 9; transition: none; }
+.tt-truck.is-ghost .tt-truck-bob { animation: none; }
+
+@keyframes tt-hop {
+  0% { transform: scale(1.1, 0.8); }
+  45% { transform: translateY(-46px) scale(0.94, 1.08); }
+  85% { transform: translateY(0) scale(1.1, 0.86); }
+  100% { transform: none; }
+}
+@keyframes tt-look {
+  0%, 100% { transform: scaleX(1); }
+  18%, 80% { transform: scaleX(-1); }
+}
+@keyframes tt-blink { 50% { transform: scaleY(0.1); } }
+
+.tt-spark {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  z-index: 8;
+  pointer-events: none;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: tt-spark 0.75s ease-out forwards;
+}
+@keyframes tt-spark {
+  0% { transform: scale(0.3) rotate(0deg); opacity: 1; }
+  40% { transform: scale(1.5) rotate(60deg); opacity: 1; }
+  100% { transform: scale(0.2) rotate(140deg) translateY(-14px); opacity: 0; }
+}
+
+/* the picture strip: which letters are done (each shows its animal) */
+.tt-strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+  height: 46px;
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  pointer-events: none;
+}
+.tt-pip {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: 4px solid var(--tt-ink);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.45);
+  font-size: 24px;
+  font-weight: 900;
+}
+.tt-pip b { opacity: 0.45; }
+.tt-pip.is-done { background: #fff6dd; padding: 1px; }
+.tt-pip.is-now { background: var(--tt-sun); animation: tt-pulse 1.2s ease-in-out infinite; }
+.tt-pip.is-now b { opacity: 1; }
+
+/* A V I R together */
+.tt-name {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2%;
+  padding: 0 3%;
+  background: rgba(127, 203, 255, 0.94);
+}
+.tt-name-letter { flex: 1; animation: tt-pop 0.55s both; }
+.tt-name-letter svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tt-cloud, .tt-sun svg, .tt-peek, .tt-truck-bob, .tt-garage.is-open .tt-garage-truck { animation: none; }
+}

@@ -94,4 +94,13 @@ AG.games = [
     players: '1 player',
     accent: '#b06cf0',
   },
+  {
+    id: 'truck-town',
+    title: 'Truck Town',
+    emoji: '🚚',
+    dir: 'games/truck-town/index.html',
+    blurb: 'Avir’s garage: match the trucks and drive the letter roads.',
+    players: '1 player',
+    accent: '#ffc531',
+  },
 ];

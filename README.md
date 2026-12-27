@@ -18,6 +18,7 @@ Runs as a real Mac app, or straight from the browser. No internet needed.
 | 🧺 [Fair Share Picnic](games/fair-share-picnic/index.html) | 1 | Division as sharing fairly: deal snacks to animal friends one at a time until everyone has the same. A spoken 6-step lesson (6 ÷ 2 = 3, the ÷ sign means “shared between”), then 12 levels — share by hand, “one each” rounds, leftovers for the dog, how many friends can eat, and back to times. |
 | 🦋 [Mirror Painter](games/mirror-painter/index.html) | 1 | Symmetry, creativity first: paint one side and a magic mirror paints the other. Free paint with 8 colours and side-to-side, up-down or four-way mirrors, plus a spoken lesson and 12 “finish the picture” puzzles from a 4×4 butterfly to an 8×8 snowflake. |
 | 🚚 [Truck Town](games/truck-town/index.html) | 1 | Avir’s games (age 3), designed by Aisha, in one little town. A garage with two doors: **Truck Match** (roll up garage doors to find matching trucks, 4 levels, a truck parade at the end) and **Letter Roads** (drive a truck along road-shaped letters — A, V, I, R first, then the alphabet — and an animal pops out of its house). No reading needed; all sound is generated in code. |
+| 🐠 [Pet Tales](games/pet-tales/index.html) | 1 | A picture appears and you write its word. Each word finishes a sentence of a story about Aisha and her goldfish Sunny (8 words, FISH to STAR); stars burst from the middle with a glowing sound. Finish the story and it plays as a little read-aloud cartoon. Asked for by Aisha. |
 
 ## Playing
 

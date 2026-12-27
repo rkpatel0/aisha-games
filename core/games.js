@@ -103,4 +103,13 @@ AG.games = [
     players: '1 player',
     accent: '#ffc531',
   },
+  {
+    id: 'pet-tales',
+    title: 'Pet Tales',
+    emoji: '🐠',
+    dir: 'games/pet-tales/index.html',
+    blurb: 'See the picture, spell the word, and build a story about Aisha and her pet.',
+    players: '1 player',
+    accent: '#ff8a3d',
+  },
 ];

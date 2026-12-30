@@ -112,4 +112,13 @@ AG.games = [
     players: '1 player',
     accent: '#ff8a3d',
   },
+  {
+    id: 'rainbow-ribbons',
+    title: 'Rainbow Ribbons',
+    emoji: '🎀',
+    dir: 'games/rainbow-ribbons/index.html',
+    blurb: 'Tie the matching buttons together — but the ribbons can’t cross!',
+    players: '1 player',
+    accent: '#ff5c9e',
+  },
 ];

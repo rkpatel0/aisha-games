@@ -19,6 +19,7 @@ Runs as a real Mac app, or straight from the browser. No internet needed.
 | 🦋 [Mirror Painter](games/mirror-painter/index.html) | 1 | Symmetry, creativity first: paint one side and a magic mirror paints the other. Free paint with 8 colours and side-to-side, up-down or four-way mirrors, plus a spoken lesson and 12 “finish the picture” puzzles from a 4×4 butterfly to an 8×8 snowflake. |
 | 🚚 [Truck Town](games/truck-town/index.html) | 1 | Avir’s games (age 3), designed by Aisha, in one little town. A garage with two doors: **Truck Match** (roll up garage doors to find matching trucks, 4 levels, a truck parade at the end) and **Letter Roads** (drive a truck along road-shaped letters — A, V, I, R first, then the alphabet — and an animal pops out of its house). No reading needed; all sound is generated in code. |
 | 🐠 [Pet Tales](games/pet-tales/index.html) | 1 | A picture appears and you write its word. Each word finishes a sentence of a story about Aisha and her goldfish Sunny (8 words, FISH to STAR); stars burst from the middle with a glowing sound. Finish the story and it plays as a little read-aloud cartoon. Asked for by Aisha. |
+| 🎀 [Rainbow Ribbons](games/rainbow-ribbons/index.html) | 1 | Tie each button to its twin with a ribbon, and never let two ribbons cross. Pull with a finger on a round sewing hoop; ribbons slide round things and buttons on the hoop block the way behind them. 25 levels from two ribbons to six, a few with a ball of yarn in the way, each one proven solvable. Undo, start over and a dotted-line hint. |
 
 ## Playing
 

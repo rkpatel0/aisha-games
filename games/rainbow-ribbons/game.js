@@ -202,6 +202,7 @@
     });
 
     const hoop = node('g', { class: 'rr-hoop' }, [
+      node('circle', { class: 'rr-shadow', cx, cy: cy + 1.6, r: r + 3.4 }),
       node('circle', { cx, cy, r: r + 1.5, fill: 'none', stroke: '#b98a5a', 'stroke-width': 3.6 }),
       node('circle', { cx, cy, r: r + 1.5, fill: 'none', stroke: '#e2b98a', 'stroke-width': 1.6 }),
       node('circle', { class: 'rr-cloth', cx, cy, r }),
@@ -244,6 +245,8 @@
     svg.addEventListener('pointerup', onUp);
     svg.addEventListener('pointercancel', onUp);
     svg.addEventListener('contextmenu', (event) => event.preventDefault());
+    // Older tablets: make sure a finger on the hoop never scrolls the page.
+    svg.addEventListener('touchmove', (event) => event.preventDefault(), { passive: false });
 
     // The very first level shows where a finger goes, until she has a go.
     if (state.level === 1 && !state.taught && !progress.done[1]) showFinger(lv.pairs[0].a, lv.pairs[0].b);

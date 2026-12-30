@@ -163,7 +163,7 @@
     const c = COLORS[color];
     return node('g', {
       class: 'rr-button', transform: `translate(${round(spot.x)} ${round(spot.y)})`,
-      'data-pair': pair, 'data-end': end,
+      'data-pair': pair, 'data-end': end, role: 'img', 'aria-label': c.name + ' button',
     }, [
       node('g', { class: 'rr-button-body' }, [
         node('circle', { r: R.DOT_R, fill: c.fill, stroke: c.dark, 'stroke-width': 0.7 }),
@@ -198,7 +198,7 @@
 
     svg = node('svg', {
       class: 'rr-board', viewBox: `${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`,
-      role: 'img', 'aria-label': 'A round sewing hoop with coloured buttons to tie together',
+      role: 'group', 'aria-label': 'A round sewing hoop with coloured buttons to tie together',
     });
 
     const hoop = node('g', { class: 'rr-hoop' }, [

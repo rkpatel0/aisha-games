@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rainbow Ribbons 🎀</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🎀</text></svg>">
+  <link rel="stylesheet" href="../../core/shell.css">
+  <link rel="stylesheet" href="game.css">
+</head>
+<body class="ag-no-select">
+
+  <div class="rr-page">
+    <!-- the shared header is inserted here by core/shell.js -->
+
+    <p class="rr-banner" role="status" aria-live="polite"></p>
+
+    <div class="rr-view rr-view--levels">
+      <div class="rr-levels"></div>
+    </div>
+
+    <div class="rr-view rr-view--play" hidden>
+      <div class="rr-stage"></div>
+      <div class="rr-tools">
+        <button class="ag-btn ag-btn--quiet rr-undo" type="button">↩️ Undo</button>
+        <button class="ag-btn ag-btn--quiet rr-hint" type="button">💡 Hint</button>
+        <button class="ag-btn ag-btn--quiet rr-clear" type="button">🧹 Start over</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../core/util.js"></script>
+  <script src="../../core/store.js"></script>
+  <script src="../../core/audio.js"></script>
+  <script src="../../core/fx.js"></script>
+  <script src="../../core/shell.js"></script>
+  <script src="rules.js"></script>
+  <script src="levels.js"></script>
+  <script src="hints.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

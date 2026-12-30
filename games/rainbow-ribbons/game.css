@@ -9,6 +9,7 @@
   min-height: 100dvh;
   overscroll-behavior: none;
   touch-action: manipulation;   /* no double-tap zoom while she taps fast */
+  overflow: hidden;             /* the banner's little bounce must never add scrollbars */
 }
 
 /* Four round buttons and a long name don't fit a phone: keep the bow. */
@@ -150,7 +151,7 @@
 @keyframes rr-pulse { 50% { transform: scale(1.35); } }
 
 /* buttons (the dots) */
-.rr-button { pointer-events: none; }
+.rr-button { cursor: grab; }
 .rr-button-body { transform-box: fill-box; transform-origin: center; }
 .rr-eye { fill: #3b2c4a; }
 .rr-mouth { fill: none; stroke: #3b2c4a; stroke-width: 0.6; stroke-linecap: round; }

@@ -23,10 +23,22 @@ const check = (ok, what) => { if (!ok) { failures++; console.log('  ✗ ' + what
 
 function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
 
-async function open(hash = '#dev') {
+async function open(hash = '#dev', saved = null) {
   const dom = await JSDOM.fromFile(GAME, {
     runScripts: 'dangerously', resources: 'usable', pretendToBeVisual: true,
     url: 'file://' + GAME + hash,
+    beforeParse(window) {
+      if (!saved) return;
+      // a file:// page has no storage in jsdom, so give this one a pretend shelf
+      const shelf = new Map([['aisha-games:rainbow-ribbons', JSON.stringify(saved)]]);
+      Object.defineProperty(window, 'localStorage', { configurable: true, value: {
+        getItem: (k) => (shelf.has(k) ? shelf.get(k) : null),
+        setItem: (k, v) => { shelf.set(k, String(v)); },
+        removeItem: (k) => { shelf.delete(k); },
+        key: (i) => [...shelf.keys()][i] ?? null,
+        get length() { return shelf.size; },
+      } });
+    },
   });
   await new Promise((r) => dom.window.addEventListener('load', r));
   const { window } = dom;
@@ -219,7 +231,22 @@ async function behaviours() {
   window.close();
 }
 
+/** Someone who finished every level before more were added finds the next one open. */
+async function olderSave() {
+  const done = {};
+  for (let n = 1; n <= 25; n++) done[n] = true;
+  const window = await open('#dev', { unlocked: 25, done });
+  await wait(50);
+  const tiles = [...window.document.querySelectorAll('.rr-level')];
+  check(tiles.length > 26 && tiles.slice(0, 25).every((t) => t.classList.contains('is-done')), 'the older save was read');
+  check(tiles.length > 26 && !tiles[25].disabled, 'a save that ended at level 25 opens level 26');
+  check(tiles.length > 26 && tiles[26].disabled, '...and level 27 stays locked');
+  console.log('older save: checked');
+  window.close();
+}
+
 (async () => {
+  await olderSave();
   await playEveryLevel('neat finger', { gap: 1.5 });
   await playEveryLevel('fast finger (far-apart samples)', { gap: 6 });
   await playEveryLevel('shaky finger', { gap: 2, wobble: 0.9, random: rng(7) });

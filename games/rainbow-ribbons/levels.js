@@ -6,6 +6,8 @@
    90 = right, 180 = bottom, 270 = left). A button written as [x, y]
    sits inside the table (the table is 100 × 100, centre 50, 50).
    Rocks (drawn as balls of yarn) are [x, y, radius].
+   Colours, in the order they join: pink, blue, green, yellow, purple,
+   orange, red.
 
    After changing anything here run  node tools/solve.js  — it proves
    every level can be finished and rewrites hints.js.
@@ -42,6 +44,23 @@
     { pairs: [['pink', 295, 230], ['blue', [33, 41], [60, 26]], ['green', 250, 270], ['yellow', 180, [76, 50]], ['purple', 100, [43, 56]], ['orange', 50, 210]] },
     { pairs: [['pink', 270, [31, 59]], ['blue', [72, 66], 315], ['green', 210, [68, 39]], ['yellow', [50, 53], [48, 74]], ['purple', [51, 34], 175], ['orange', 0, 20]] },
     { pairs: [['pink', [50, 79], [75, 54]], ['blue', [29, 67], [51, 47]], ['green', 220, 200], ['yellow', [32, 32], 110], ['purple', 155, 285], ['orange', 310, 20]] },
+    // 26–31: six ribbons that wind further, and more yarn
+    { pairs: [['pink', 305, 120], ['blue', 180, [27, 43]], ['green', 90, 40], ['yellow', [44, 52], 160], ['purple', 345, [70, 38]], ['orange', [29, 69], [75, 60]]] },
+    { pairs: [['pink', 335, 310], ['blue', 100, [53, 73]], ['green', [44, 49], [33, 65]], ['yellow', 355, 20], ['purple', 150, 55], ['orange', 170, 275]], rocks: [[69, 39, 9]] },
+    { pairs: [['pink', [57, 66], 280], ['blue', 240, [33, 51]], ['green', 125, 215], ['yellow', 0, [77, 50]], ['purple', 30, 75], ['orange', 310, 105]] },
+    { pairs: [['pink', [64, 62], 185], ['blue', 290, 60], ['green', 225, 125], ['yellow', 355, 35], ['purple', 160, [35, 52]], ['orange', 245, 270]], rocks: [[45, 33, 6]] },
+    { pairs: [['pink', 315, 0], ['blue', [43, 23], 275], ['green', [27, 66], [28, 34]], ['yellow', 80, 165], ['purple', 60, [59, 69]], ['orange', [76, 58], [45, 56]]] },
+    { pairs: [['pink', 130, 95], ['blue', 275, 305], ['green', [30, 65], 180], ['yellow', 10, [70, 37]], ['purple', 45, 215], ['orange', 240, 325]], rocks: [[34, 41, 9], [59, 61, 6]] },
+    // 32–40: seven ribbons — red joins in, and yarn comes back near the end
+    { pairs: [['pink', 120, [40, 53]], ['blue', 195, 175], ['green', 25, 70], ['yellow', 215, [25, 64]], ['purple', 320, 270], ['orange', 340, 0], ['red', [53, 67], [30, 37]]] },
+    { pairs: [['pink', 340, [63, 74]], ['blue', 75, [76, 57]], ['green', 210, [27, 57]], ['yellow', 275, [50, 21]], ['purple', 240, [45, 39]], ['orange', [73, 36], [42, 77]], ['red', 165, 125]] },
+    { pairs: [['pink', 100, 135], ['blue', 345, 195], ['green', 220, [54, 45]], ['yellow', 50, 175], ['purple', 310, [37, 55]], ['orange', [39, 27], 260], ['red', [69, 32], [65, 67]]] },
+    { pairs: [['pink', 145, [54, 23]], ['blue', 200, 170], ['green', 305, 20], ['yellow', 230, 280], ['purple', [70, 42], [53, 61]], ['orange', [75, 63], 40], ['red', 255, [24, 47]]] },
+    { pairs: [['pink', 75, [64, 58]], ['blue', [65, 40], 145], ['green', [24, 47], 315], ['yellow', 260, 285], ['purple', 0, 230], ['orange', 205, 20], ['red', [45, 56], [47, 78]]] },
+    { pairs: [['pink', [50, 61], [71, 49]], ['blue', 205, [26, 44]], ['green', [66, 72], [49, 37]], ['yellow', 315, [66, 28]], ['purple', 45, 10], ['orange', 100, 70], ['red', 155, 265]], rocks: [[30, 66, 6]] },
+    { pairs: [['pink', 195, 270], ['blue', [72, 36], 295], ['green', [56, 64], [31, 42]], ['yellow', [78, 56], 140], ['purple', 165, [51, 31]], ['orange', 120, 65], ['red', 230, [30, 60]]] },
+    { pairs: [['pink', 195, 235], ['blue', 135, 60], ['green', 0, 285], ['yellow', [39, 70], [53, 52]], ['purple', 85, [56, 27]], ['orange', 40, 20], ['red', [62, 74], [25, 58]]], rocks: [[74, 54, 6]] },
+    { pairs: [['pink', 225, 350], ['blue', [39, 76], 140], ['green', [35, 57], 115], ['yellow', 55, [32, 37]], ['purple', 170, [66, 65]], ['orange', [78, 52], [55, 29]], ['red', 290, 255]] },
   ];
 
   if (typeof module !== 'undefined' && module.exports) module.exports = LEVELS;

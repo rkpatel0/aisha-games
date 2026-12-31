@@ -246,7 +246,7 @@ const round1 = (v) => Math.round(v * 10) / 10;
 
 /* ---------------- random level ideas ---------------- */
 
-const COLOURS = ['pink', 'blue', 'green', 'yellow', 'purple', 'orange'];
+const COLOURS = ['pink', 'blue', 'green', 'yellow', 'purple', 'orange', 'red'];
 
 function randomLevel(rand, pairs, rimShare, rocks) {
   for (let guard = 0; guard < 400; guard++) {

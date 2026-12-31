@@ -27,6 +27,7 @@
     yellow: { fill: '#ffc531', dark: '#dd9d0c', name: 'yellow' },
     purple: { fill: '#8b5cf6', dark: '#6a3fd0', name: 'purple' },
     orange: { fill: '#ff8a3d', dark: '#dc6a1f', name: 'orange' },
+    red:    { fill: '#e02d2d', dark: '#b01c1c', name: 'red' },
   };
 
   const GRAB_BUTTON = 9;     // how near a finger must land to pick a button up
@@ -50,6 +51,9 @@
   const progress = AG.store.get('rainbow-ribbons', { unlocked: 1, done: {} });
   if (!progress.done) progress.done = {};
   if (!progress.unlocked) progress.unlocked = 1;
+  // Levels get added now and then: whoever finished the old last level
+  // finds the next one already open.
+  while (progress.unlocked < LEVELS.length && progress.done[progress.unlocked]) progress.unlocked++;
 
   const state = {
     level: 1,          // 1-based

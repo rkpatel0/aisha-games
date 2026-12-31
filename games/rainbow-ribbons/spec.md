@@ -26,10 +26,13 @@ coloured dots on it and inside it, and a ribbon being pulled from one dot.
 - **Helpers:** Undo (one pull back), Start over, and 💡 Hint — a dotted line
   for one untied colour, taken from a known answer; a ribbon lying across that
   line is lifted off so the hint always works.
-- **Levels:** 25, opened one at a time. 1–3 two ribbons, 4–7 three (one with
-  yarn), 8–14 four, 15–22 five (two with yarn), 23–25 six. Levels 1–8 were
-  drawn by hand to teach one idea each; the rest were picked from hundreds of
-  random boards for needing the most going-around.
+- **Levels:** 40, opened one at a time. 1–3 two ribbons, 4–7 three (one with
+  yarn), 8–14 four, 15–22 five (two with yarn), 23–31 six (three with yarn,
+  one of them with two balls), 32–40 seven (two with yarn). Levels 1–8 were
+  drawn by hand to teach one idea each; the rest were picked from random
+  boards for needing the most going-around.
+- **Later ask, "Add more levels to the ribbons game":** levels 26–40 were
+  added, with red as the seventh ribbon colour.
 - **Every level is proven solvable:** `node tools/solve.js` finds a real set of
   ribbons for each level with extra elbow room, using the same `rules.js` the
   game uses, and writes them to `hints.js`. It refuses to write if any level
@@ -39,7 +42,7 @@ coloured dots on it and inside it, and a ribbon being pulled from one dot.
 ## Files
 
 - `rules.js` — the board and "may a ribbon go here?" (shared by game and tools)
-- `levels.js` — the 25 levels, in a compact form explained at the top
+- `levels.js` — the 40 levels, in a compact form explained at the top
 - `hints.js` — GENERATED answers; do not edit by hand
 - `game.js`, `game.css`, `index.html` — the game
 - `tools/solve.js` — proves levels, writes hints, `--gen` invents new boards

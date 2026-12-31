@@ -54,3 +54,5 @@ coloured dots on it and inside it, and a ribbon being pulled from one dot.
 - `window.__ribbonsProbe` (with `#dev` in the address, or `AISHA_DEV=1` in the
   Mac app): `level()`, `tied()`, `pairs()`, `won()`, `ribbons()`, `start(n)`,
   `answer()`, `progress()`.
+- With `#dev`, adding `?level=32` before it opens that level straight away
+  for a look (it unlocks nothing).

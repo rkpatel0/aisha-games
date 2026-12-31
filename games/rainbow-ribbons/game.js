@@ -639,5 +639,9 @@
       start: (number) => { tidyUp(); startLevel(number); },
       answer: () => HINTS[state.level - 1],
     };
+    // ...and ?level=32#dev opens a level straight away, to look at it
+    // without playing up to it. It unlocks nothing.
+    const wanted = Number(new URLSearchParams(location.search).get('level'));
+    if (wanted >= 1 && wanted <= LEVELS.length) startLevel(wanted);
   }
 })();

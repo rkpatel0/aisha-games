@@ -170,7 +170,9 @@ function tighten(lv, i, pts, ribbons, room) {
 }
 
 /** Round the corners so the hint reads as a ribbon, not a ruler line. */
-function roundCorners(pts, radius = 5) {
+function roundCorners(all, radius = 5) {
+  // the same spot twice in a row has no corner to round (and would divide by zero)
+  const pts = all.filter((p, i) => i === 0 || R.dist(p, all[i - 1]) > 1e-6);
   if (pts.length < 3) return pts;
   const out = [pts[0]];
   for (let i = 1; i < pts.length - 1; i++) {
@@ -346,7 +348,13 @@ if (args[0] === '--gen') {
   let bad = 0;
   LEVELS.forEach((level, n) => {
     const lv = R.expand(level);
-    const solved = solve(lv, { tries: 80, seed: 100 + n });
+    const names = level.pairs.map((pair) => pair[0]);
+    if (names.some((c) => !COLOURS.includes(c)) || new Set(names).size !== names.length) {
+      bad++; console.log(`level ${n + 1}: a colour is unknown or used twice (${names.join(', ')})`); hints.push(null); return;
+    }
+    // the search is part luck: a hard board gets a few more goes before it counts as stuck
+    let solved = null;
+    for (let go = 0; go < 6 && !solved; go++) solved = solve(lv, { tries: 80, seed: 100 + n + go * 1000 });
     if (!solved) { bad++; console.log(`level ${String(n + 1).padStart(2)}: NO SOLUTION FOUND`); hints.push(null); return; }
     const paths = solved.paths.map((pts, i) => {
       const out = pts.map((p) => [round1(p.x), round1(p.y)]);

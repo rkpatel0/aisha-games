@@ -146,6 +146,7 @@
     lv.pairs.forEach((pair, i) => {
       const pts = paths[i];
       if (!pts || pts.length < 2) { problems.push({ pair: i, why: 'missing' }); return; }
+      if (pts.some((p) => !Number.isFinite(p.x) || !Number.isFinite(p.y))) { problems.push({ pair: i, why: 'not a number' }); return; }
       const first = pts[0], last = pts[pts.length - 1];
       const joins = (dist(first, pair.a) < 0.2 && dist(last, pair.b) < 0.2) ||
                     (dist(first, pair.b) < 0.2 && dist(last, pair.a) < 0.2);
